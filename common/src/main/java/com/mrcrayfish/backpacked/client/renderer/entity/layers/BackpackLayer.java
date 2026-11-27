@@ -55,7 +55,7 @@ public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel>
         this.getParentModel().body.translateAndRotate(poseStack);
 
         // Apply transforms to fix rotation and inverted model
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(180.0F));
         poseStack.scale(1.05F, -1.05F, -1.05F);
         int offset = !chestStack.isEmpty() ? 3 : 2;
         poseStack.translate(0, -0.06, offset * 0.0625);
@@ -72,7 +72,7 @@ public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel>
             double bob = (Mth.cos(state.walkAnimationPos) + 1) / 2 * 0.05;
             poseStack.translate(0, bob * animationScale, 0);
             double sway = Mth.cos(state.walkAnimationPos * 0.5F) * 3;
-            poseStack.mulPose(Axis.ZP.rotationDegrees((float) (sway * animationScale)));
+            poseStack.rotate(Axis.ZP.rotationDegrees((float) (sway * animationScale)));
         }
 
         // Draw the backpack model

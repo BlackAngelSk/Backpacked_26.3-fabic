@@ -110,7 +110,7 @@ public class ShelfRenderer implements BlockEntityRenderer<ShelfBlockEntity, Shel
 
         pose.translate(0.5, 0.0, 0.5);
         pose.translate(0, 0.001, 0);
-        pose.mulPose(facing.getRotation());
+        pose.rotate(facing.getRotation());
 
         pose.translate(-0.5, 0.0, -0.5);
         pose.translate(0.5, -6 * 0.0625, -5 * 0.0625);
@@ -143,7 +143,7 @@ public class ShelfRenderer implements BlockEntityRenderer<ShelfBlockEntity, Shel
         }
 
         // Fix rotation and invert
-        pose.mulPose(Axis.XP.rotationDegrees(90F));
+        pose.rotate(Axis.XP.rotationDegrees(90F));
         pose.scale(1.0F, -1.0F, -1.0F);
 
         BackpackRenderer renderer = state.renderer;
@@ -183,10 +183,10 @@ public class ShelfRenderer implements BlockEntityRenderer<ShelfBlockEntity, Shel
 
         poseStack.pushPose();
         poseStack.translate(0.5, 0.0, 0.5);
-        poseStack.mulPose(facing.getRotation());
+        poseStack.rotate(facing.getRotation());
         poseStack.translate(0, -0.1875, -1.1875);
-        poseStack.mulPose(facing.getRotation().invert());
-        poseStack.mulPose(this.entityRenderDispatcher.camera.rotation());
+        poseStack.rotate(facing.getRotation().invert());
+        poseStack.rotate(this.entityRenderDispatcher.camera.rotation());
         poseStack.scale(0.02F, -0.02F, 0.02F);
 
         Minecraft mc = Minecraft.getInstance();

@@ -7,7 +7,7 @@ import net.minecraft.SharedConstants;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.server.packs.PackLocationInfo;
-import net.minecraft.server.packs.PackResources;
+import net.minecraft.server.packs.PackMetadataResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.metadata.MetadataSectionType;
 import net.minecraft.server.packs.metadata.pack.PackFormat;
@@ -39,7 +39,7 @@ public record AddonMetadata(Component name, Component description, Component aut
     {
         try
         {
-            try(PackResources resources = resourcesSupplier.openPrimary(info))
+            try(PackMetadataResources resources = resourcesSupplier.openMetadata(info))
             {
                 ResourceMetadata metadata = loadAddonMetadata(resources);
                 Optional<AddonMetadataSection> sectionOptional = metadata.getSection(AddonMetadataSection.TYPE);
@@ -69,7 +69,7 @@ public record AddonMetadata(Component name, Component description, Component aut
         }
     }
 
-    public static ResourceMetadata loadAddonMetadata(PackResources packResources) throws IOException
+    public static ResourceMetadata loadAddonMetadata(PackMetadataResources packResources) throws IOException
     {
         IoSupplier<InputStream> metadata = packResources.getRootResource(FILE_NAME);
         if(metadata != null)

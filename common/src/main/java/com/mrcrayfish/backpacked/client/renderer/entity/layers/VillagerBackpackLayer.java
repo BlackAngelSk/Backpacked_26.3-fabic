@@ -60,7 +60,7 @@ public class VillagerBackpackLayer extends RenderLayer<VillagerRenderState, Vill
             return;
 
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+        pose.rotate(Axis.YP.rotationDegrees(180.0F));
         pose.scale(1F, -1F, -1F);
         pose.translate(0, -0.06, 3.5 * 0.0625);
 

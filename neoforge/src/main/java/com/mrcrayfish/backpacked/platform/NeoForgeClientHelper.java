@@ -26,7 +26,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 
 import java.net.URI;
 import java.util.List;
@@ -74,14 +74,14 @@ public class NeoForgeClientHelper implements IClientHelper
     public void drawTooltip(GuiGraphicsExtractor extractor, Font font, List<ClientTooltipComponent> list, int mouseX, int mouseY, ClientTooltipPositioner positioner)
     {
         // TODO 26.1 test
-        extractor.tooltip(font, list, mouseX, mouseY, positioner, null);
+        extractor.tooltip(font, list, mouseX, mouseY, positioner, null, false);
     }
 
     @Override
     public void setMousePos(double x, double y)
     {
         Window window = Minecraft.getInstance().getWindow();
-        GLFW.glfwSetCursorPos(window.handle(), x, y);
+        SDLMouse.SDL_WarpMouseInWindow(window.handle(), (float) x, (float) y);
         MouseHandler handler = Minecraft.getInstance().mouseHandler;
         handler.xpos = x;
         handler.ypos = y;

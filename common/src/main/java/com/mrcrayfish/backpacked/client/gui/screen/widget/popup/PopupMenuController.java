@@ -6,7 +6,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.List;
 
@@ -161,7 +161,7 @@ public final class PopupMenuController implements ContainerEventHandler
     public boolean keyPressed(KeyEvent event)
     {
         // Allows the user to press escape to close the top popup
-        if(event.key() == GLFW.GLFW_KEY_ESCAPE)
+        if(event.key() == InputConstants.KEY_ESCAPE)
         {
             PopupMenu top = this.top();
             if(top != null)

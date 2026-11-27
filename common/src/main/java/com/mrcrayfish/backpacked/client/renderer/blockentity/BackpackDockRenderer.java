@@ -83,14 +83,14 @@ public class BackpackDockRenderer implements BlockEntityRenderer<BackpackDockBlo
 
         pose.translate(0.5, 0.0, 0.5);
         pose.translate(0, 0.001, 0);
-        pose.mulPose(state.direction.getRotation());
+        pose.rotate(state.direction.getRotation());
         pose.translate(-0.5, 0.0, -0.5);
 
         Vector3fc offset = state.shelfOffset;
         pose.translate(offset.x() * 0.0625, offset.z() * 0.0625, -offset.y() * 0.0625);
 
         pose.translate(0.5, 3 * 0.0625, -3 * 0.0625);
-        pose.mulPose(Axis.XP.rotationDegrees(-90F));
+        pose.rotate(Axis.XP.rotationDegrees(-90F));
 
         BackpackRenderer renderer = state.renderer;
         if(renderer != null)

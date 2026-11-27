@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.1.4 → 3.2.0] Port to Minecraft 26.3
+
+Ported from Minecraft 26.2 to 26.3 (Fabric + NeoForge).
+
+- Updated stack: NeoForm 26.3-1, NeoForge 26.3.0.3-beta, Fabric API 0.160.6+26.3, Fabric Loader 0.19.5, Framework 0.13.27+26.3, JEI 31.23.0.130, moddev-gradle 2.0.147 (Loom pinned to 1.17.11, Gradle wrapper on 9.5.1).
+- Input moved from GLFW to SDL: keybind and widget code now uses `InputConstants` (`KEY_B`, `KEY_V`, `KEY_ESCAPE`, `MOUSE_BUTTON_LEFT`); the cursor restore feature uses `SDLMouse#SDL_WarpMouseInWindow`.
+- Rendering API migrated to Renderpearl: `com.mojang.blaze3d.pipeline.RenderPipeline` → `com.mojang.renderpearl.api.pipeline.RenderPipeline`, `com.mojang.blaze3d.textures.*` → `com.mojang.renderpearl.api.textures.*`; `PoseStack#mulPose` → `rotate`.
+- Recipes, recipe unlock advancements, and loot tables are reloadable datapack registries as of 26.3. `RecipeGen` now exposes a `MultiRegistryBootstrap` (mirroring vanilla's recipe provider), the NeoForge data event registers them through `RegistrySetBuilder` + `createReloadableRegistryObjects`, and Fabric uses the new `FabricRecipeGen` built on Fabric's `FabricRecipeProvider`. The NeoForge `LootTableGen` uses the new no-argument `LootTableProvider` constructor and `LootTableSubProvider$Context` via `BlockLootSubProvider`.
+- Block codecs and the `block_type` registry were removed from vanilla: dropped the `CODEC` field and `codec()` override from `ShelfBlock` and `BackpackDockBlock`.
+- Swing and attack animation rework: `LivingEntity#swing(hand)` → `swing(hand, SwingAnimation, sendToSwingingEntity)`; `LivingEntity#getAttackAnim` → `getSwingAnimation`; death drops mark themselves with the new `Prediction.SERVER_ONLY` on `drop`.
+- `RegistryCodecs` moved to `net.minecraft.core.registries.codec` and `homogeneousList` was renamed to `holderSet` (`BlockSnapshotPredicate`).
+- `Pack.ResourcesSupplier#openPrimary` → `PackMetadataResources#openMetadata` (addon pack reader); `AddServerReloadListenersEvent` now exposes registries through `getServerResources().fullRegistries().lookup()`.
+- `GuiGraphicsExtractor#tooltip` gained an `extraSpaceAfterFirstLine` boolean; `FriendlyByteBuf`'s collection helpers were removed, so `UnlockTracker` encodes its identifier set with explicit loops.
+- NeoForge mod metadata: `logoFile` renamed to `iconFile`.
+
 ## [3.0.4 → 3.1.4] Port to Minecraft 26.2
 
 Ported from Minecraft 26.1.2 to 26.2 (Fabric + NeoForge). Confirmed working: game launches and the backpack recipe unlocks and shows on the crafting table.

@@ -37,7 +37,7 @@ public record LivingEntityDataState(
         double headPitch = entity.getViewYRot(partialTick);
         double bodyRotation = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
         double swimAngle = entity.getSwimAmount(partialTick);
-        double attackSwing = entity.getAttackAnim(partialTick);
+        double attackSwing = entity.getSwingAnimation(partialTick);
         double fallFlyingCounter = entity.isFallFlying() ? (double) entity.getFallFlyingTicks() + partialTick : 0;
         double health = entity.getHealth();
         double maxHealth = entity.getMaxHealth();

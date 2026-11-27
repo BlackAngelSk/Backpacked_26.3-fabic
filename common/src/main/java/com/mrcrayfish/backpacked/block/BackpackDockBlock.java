@@ -1,6 +1,5 @@
 package com.mrcrayfish.backpacked.block;
 
-import com.mojang.serialization.MapCodec;
 import com.mrcrayfish.backpacked.blockentity.BackpackDockBlockEntity;
 import com.mrcrayfish.backpacked.item.BackpackItem;
 import net.minecraft.core.BlockPos;
@@ -25,17 +24,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class BackpackDockBlock extends HorizontalDirectionalBlock implements EntityBlock
 {
-    public static final MapCodec<BackpackDockBlock> CODEC = simpleCodec(BackpackDockBlock::new);
-
     public BackpackDockBlock(Properties properties)
     {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec()
-    {
-        return CODEC;
     }
 
     @Override

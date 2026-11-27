@@ -25,7 +25,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -102,14 +102,14 @@ public class FabricClientHelper implements IClientHelper
     public void drawTooltip(GuiGraphicsExtractor extractor, Font font, List<ClientTooltipComponent> list, int mouseX, int mouseY, ClientTooltipPositioner positioner)
     {
         // TODO 26.1 test
-        extractor.tooltip(font, list, mouseX, mouseY, positioner, null);
+        extractor.tooltip(font, list, mouseX, mouseY, positioner, null, false);
     }
 
     @Override
     public void setMousePos(double x, double y)
     {
         Window window = Minecraft.getInstance().getWindow();
-        GLFW.glfwSetCursorPos(window.handle(), x, y);
+        SDLMouse.SDL_WarpMouseInWindow(window.handle(), (float) x, (float) y);
         MouseHandler handler = Minecraft.getInstance().mouseHandler;
         handler.xpos = x;
         handler.ypos = y;

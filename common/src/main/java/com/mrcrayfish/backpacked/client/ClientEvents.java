@@ -25,6 +25,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -126,7 +127,7 @@ public class ClientEvents
             if(PickpocketUtil.canSeeBackpack(hitEntity, mc.player))
             {
                 Network.getPlay().sendToServer(new MessagePickpocketBackpack(hitEntity.getId()));
-                mc.player.swing(hand);
+                mc.player.swing(hand, SwingAnimation.DEFAULT, false);
             }
             return true;
         }

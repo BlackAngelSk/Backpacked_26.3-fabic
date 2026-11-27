@@ -6,8 +6,8 @@ import com.mrcrayfish.backpacked.common.BlockSnapshot;
 import com.mrcrayfish.backpacked.common.challenge.PredicateUtils;
 import net.minecraft.advancements.predicates.BlockPredicate;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
@@ -23,8 +23,8 @@ public record BlockSnapshotPredicate(Optional<BlockPredicate> block, Optional<Bl
     public static final Codec<BlockSnapshotPredicate> CODEC = RecordCodecBuilder.create(builder -> builder.group(
         BlockPredicate.CODEC.optionalFieldOf("block").forGetter(BlockSnapshotPredicate::block),
         BlockPositionPredicate.CODEC.optionalFieldOf("position").forGetter(BlockSnapshotPredicate::position),
-        RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("biomes").forGetter(BlockSnapshotPredicate::biomes),
-        RegistryCodecs.homogeneousList(Registries.STRUCTURE).optionalFieldOf("structures").forGetter(BlockSnapshotPredicate::structures),
+        RegistryCodecs.holderSet(Registries.BIOME).optionalFieldOf("biomes").forGetter(BlockSnapshotPredicate::biomes),
+        RegistryCodecs.holderSet(Registries.STRUCTURE).optionalFieldOf("structures").forGetter(BlockSnapshotPredicate::structures),
         ResourceKey.codec(Registries.DIMENSION).optionalFieldOf("dimension").forGetter(BlockSnapshotPredicate::dimension)
     ).apply(builder, BlockSnapshotPredicate::new));
 

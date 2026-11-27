@@ -7,7 +7,6 @@ import com.mrcrayfish.backpacked.common.tracker.IProgressTracker;
 import com.mrcrayfish.framework.api.sync.DataSerializer;
 import com.mrcrayfish.framework.api.sync.SyncedObject;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
@@ -134,7 +133,11 @@ public class UnlockTracker extends SyncedObject
 
     private static void encode(RegistryFriendlyByteBuf buf, UnlockTracker tracker)
     {
-        buf.writeCollection(tracker.unlockedBackpacks, FriendlyByteBuf::writeIdentifier);
+        buf.writeVarInt(tracker.unlockedBackpacks.size());
+        for(Identifier id : tracker.unlockedBackpacks)
+        {
+            buf.writeIdentifier(id);
+        }
         buf.writeVarInt(tracker.backpackToProgressTracker.size());
         tracker.backpackToProgressTracker.forEach((id, progressTracker) -> {
             buf.writeIdentifier(id);
@@ -148,7 +151,11 @@ public class UnlockTracker extends SyncedObject
     private static UnlockTracker decode(RegistryFriendlyByteBuf buf)
     {
         UnlockTracker unlockTracker = new UnlockTracker();
-        unlockTracker.unlockedBackpacks.addAll(buf.readCollection(HashSet::new, FriendlyByteBuf::readIdentifier));
+        int unlockedCount = buf.readVarInt();
+        for(int i = 0; i < unlockedCount; i++)
+        {
+            unlockTracker.unlockedBackpacks.add(buf.readIdentifier());
+        }
         IntStream.range(0, buf.readVarInt()).forEach(value -> {
             Identifier id = buf.readIdentifier();
             CompoundTag tag = buf.readNbt();

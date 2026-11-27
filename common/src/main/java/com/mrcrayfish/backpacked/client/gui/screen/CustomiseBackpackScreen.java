@@ -42,7 +42,7 @@ import net.minecraft.util.Mth;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.apache.commons.lang3.mutable.MutableInt;
 import org.joml.Matrix3x2f;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.net.URI;
 import java.util.ArrayList;
@@ -366,7 +366,7 @@ public class CustomiseBackpackScreen extends CustomScreen
         {
             if(ScreenUtil.isPointInArea((int) event.x(), (int) event.y(), this.windowLeft + ITEM_LIST_LEFT, this.windowTop + ITEM_LIST_TOP, ITEM_LIST_WIDTH, ITEM_LIST_HEIGHT))
             {
-                if(event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT)
+                if(event.button() == InputConstants.MOUSE_BUTTON_LEFT)
                 {
                     int hoveredIndex = this.getHoveredIndex((int) event.x(), (int) event.y());
                     if(hoveredIndex != -1)

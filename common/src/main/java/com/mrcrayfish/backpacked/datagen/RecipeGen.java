@@ -3,25 +3,55 @@ package com.mrcrayfish.backpacked.datagen;
 import com.mrcrayfish.backpacked.core.ModBlocks;
 import com.mrcrayfish.backpacked.core.ModItems;
 import com.mrcrayfish.backpacked.platform.Services;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.MultiRegistryBootstrap;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 
-import java.util.concurrent.CompletableFuture;
+import java.util.Set;
 
 /**
  * Author: MrCrayfish
  */
 public class RecipeGen extends RecipeProvider
 {
-    public RecipeGen(HolderLookup.Provider provider, RecipeOutput output)
+    public RecipeGen(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput)
     {
-        super(provider, output);
+        super(recipeOutput, advancementOutput);
+    }
+
+    /**
+     * Creates the bootstrap that registers the mod's recipes and their unlock
+     * advancements. Since Minecraft 26.3, both are reloadable datapack registries, so
+     * provisioning happens through a multi registry bootstrap instead of a recipe
+     * provider runner.
+     *
+     * @return a multi registry bootstrap for the recipe and advancement registries
+     */
+    public static MultiRegistryBootstrap create()
+    {
+        return new MultiRegistryBootstrap()
+        {
+            @Override
+            public Set<ResourceKey<? extends Registry<?>>> requestedRegistries()
+            {
+                return Set.of(Registries.RECIPE, Registries.ADVANCEMENT);
+            }
+
+            @Override
+            public void run(MultiRegistryBootstrap.BootstrapGetter registries)
+            {
+                new RecipeGen(registries.get(Registries.RECIPE), registries.get(Registries.ADVANCEMENT)).buildRecipes();
+            }
+        };
     }
 
     @Override
@@ -82,25 +112,5 @@ public class RecipeGen extends RecipeProvider
             .unlockedBy("has_copper_ingot", this.has(Services.PLATFORM.getCopperIngotItemTag()))
             .unlockedBy("has_hopper", this.has(Items.HOPPER))
             .save(this.output);
-    }
-
-    public static class Runner extends RecipeProvider.Runner
-    {
-        public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries)
-        {
-            super(output, registries);
-        }
-
-        @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput output)
-        {
-            return new RecipeGen(provider, output);
-        }
-
-        @Override
-        public String getName()
-        {
-            return "Backpacked Recipes";
-        }
     }
 }

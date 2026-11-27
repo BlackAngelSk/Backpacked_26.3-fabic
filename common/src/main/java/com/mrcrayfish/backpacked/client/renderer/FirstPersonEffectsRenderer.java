@@ -128,7 +128,7 @@ public class FirstPersonEffectsRenderer
             return;
 
         // Apply transforms to fix rotation and inverted model
-        pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+        pose.rotate(Axis.YP.rotationDegrees(180.0F));
         pose.scale(1.05F, -1.05F, -1.05F);
         int offset = !chestStack.isEmpty() ? 3 : 2;
         pose.translate(0, -0.06, offset * 0.0625);

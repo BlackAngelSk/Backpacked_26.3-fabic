@@ -17,6 +17,7 @@ import com.mrcrayfish.framework.api.util.TaskRunner;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -88,14 +89,19 @@ public class Backpacked
 
     private void onGatherData(GatherDataEvent.Client event)
     {
-        event.createProvider(LootTableGen::new);
-        event.createProvider(RecipeGen.Runner::new);
+        // Recipes, recipe unlock advancements, and loot tables are reloadable
+        // datapack registries as of Minecraft 26.3, so they are generated through
+        // a registry set builder instead of individual data providers.
+        RegistrySetBuilder builder = new RegistrySetBuilder();
+        builder.add(Registries.LOOT_TABLE, new LootTableGen());
+        builder.add(RecipeGen.create());
+        event.createReloadableRegistryObjects(builder);
         event.createProvider(CommonBlockTagGen::new);
     }
 
     private void addReloadListener(AddServerReloadListenersEvent event)
     {
-        event.addListener(BackpackLoader.ID, new BackpackLoader(event.getRegistryAccess()));
+        event.addListener(BackpackLoader.ID, new BackpackLoader(event.getServerResources().fullRegistries().lookup()));
     }
 
     private void onEntityDropLoot(LivingDropsEvent event)

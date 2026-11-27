@@ -7,6 +7,7 @@ import com.mrcrayfish.backpacked.common.augment.impl.RecallAugment;
 import com.mrcrayfish.backpacked.core.ModAugmentTypes;
 import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.gamerules.GameRules;
@@ -56,7 +57,7 @@ public class FabricPlayerMixin
                 if(augment != null && AugmentHandler.recallBackpack(serverPlayer, index, stack, augment)) {
                     continue;
                 }
-                player.drop(stack, true, false);
+                player.drop(stack, true, Prediction.SERVER_ONLY);
             }
         }
     }

@@ -34,8 +34,8 @@ public record RotateMatrixFunction(Value x, Value y, Value z) implements BaseFun
         double y = this.y.get(context);
         double z = this.z.get(context);
         PoseStack pose = context.pose();
-        pose.mulPose(Axis.XP.rotationDegrees((float) x));
-        pose.mulPose(Axis.YP.rotationDegrees((float) y));
-        pose.mulPose(Axis.ZP.rotationDegrees((float) z));
+        pose.rotate(Axis.XP.rotationDegrees((float) x));
+        pose.rotate(Axis.YP.rotationDegrees((float) y));
+        pose.rotate(Axis.ZP.rotationDegrees((float) z));
     }
 }

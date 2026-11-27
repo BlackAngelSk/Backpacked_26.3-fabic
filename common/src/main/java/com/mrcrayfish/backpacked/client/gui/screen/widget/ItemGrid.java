@@ -24,7 +24,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -214,7 +214,7 @@ public final class ItemGrid<T extends FilterableItems<T>> extends FrameworkSelec
         @Override
         public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
         {
-            if(event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT)
+            if(event.button() == InputConstants.MOUSE_BUTTON_LEFT)
             {
                 int itemSize = this.parent.itemSize;
                 int spacing = this.parent.spacing;
