@@ -506,7 +506,7 @@ public class CustomiseBackpackScreen extends CustomScreen
                 return true;
             }
 
-            if(event.button() == 0 && this.backpack.isUnlocked(mc.player))
+            if(event.button() == InputConstants.MOUSE_BUTTON_LEFT && this.backpack.isUnlocked(mc.player))
             {
                 if(!CustomiseBackpackScreen.this.displayBackpack.cosmetic().orElse(BackpackManager.getDefaultOrFallbackCosmetic()).equals(this.cosmeticId))
                 {

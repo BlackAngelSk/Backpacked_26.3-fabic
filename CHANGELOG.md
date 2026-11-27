@@ -14,6 +14,8 @@ Ported from Minecraft 26.2 to 26.3 (Fabric + NeoForge).
 - `Pack.ResourcesSupplier#openPrimary` → `PackMetadataResources#openMetadata` (addon pack reader); `AddServerReloadListenersEvent` now exposes registries through `getServerResources().fullRegistries().lookup()`.
 - `GuiGraphicsExtractor#tooltip` gained an `extraSpaceAfterFirstLine` boolean; `FriendlyByteBuf`'s collection helpers were removed, so `UnlockTracker` encodes its identifier set with explicit loops.
 - NeoForge mod metadata: `logoFile` renamed to `iconFile`.
+- Fixed "hold to unlock": mouse button checks updated for the 26.3 SDL input rework (`InputConstants#MOUSE_BUTTON_LEFT` is now `1`) — left clicks were compared against `0`, so holding on a locked slot never started (also affected drag-select and the customisation screen click).
+- Backpack unlock challenges: entity predicates updated to the new `entity_type` sub-predicate (`type` was renamed in 26.3) and `biome` → `biomes` in the location predicate.
 
 ## [3.0.4 → 3.1.4] Port to Minecraft 26.2
 

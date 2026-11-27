@@ -12,6 +12,7 @@ import com.mrcrayfish.backpacked.network.Network;
 import com.mrcrayfish.backpacked.network.message.MessageUnlockSlot;
 import com.mrcrayfish.backpacked.platform.ClientServices;
 import com.mrcrayfish.backpacked.util.Utils;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -207,7 +208,7 @@ public abstract class UnlockableContainerScreen<T extends AbstractContainerMenu>
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
-        if(!this.hasPopupMenu() && event.button() == 0 && this.hoveredLockedSlot != null && !this.hoveredLockedSlot.isUnlocked() && !this.hideLockedSlots)
+        if(!this.hasPopupMenu() && event.button() == InputConstants.MOUSE_BUTTON_LEFT && this.hoveredLockedSlot != null && !this.hoveredLockedSlot.isUnlocked() && !this.hideLockedSlots)
         {
             if(this.isHoldingUnlockToken())
             {
@@ -227,7 +228,7 @@ public abstract class UnlockableContainerScreen<T extends AbstractContainerMenu>
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double deltaX, double deltaY)
     {
-        if(!this.hasPopupMenu() && event.button() == 0 && this.lastAddedUnlockableSlot != null && this.hoveredLockedSlot != null && this.lastAddedUnlockableSlot != this.hoveredLockedSlot && !this.hoveredLockedSlot.isUnlocked() && !this.isHoldingUnlockToken())
+        if(!this.hasPopupMenu() && event.button() == InputConstants.MOUSE_BUTTON_LEFT && this.lastAddedUnlockableSlot != null && this.hoveredLockedSlot != null && this.lastAddedUnlockableSlot != this.hoveredLockedSlot && !this.hoveredLockedSlot.isUnlocked() && !this.isHoldingUnlockToken())
         {
             if(!this.selectedSlots.contains(this.hoveredLockedSlot))
             {
@@ -262,7 +263,7 @@ public abstract class UnlockableContainerScreen<T extends AbstractContainerMenu>
                 return true;
             }
         }
-        if(event.button() == 0 && !this.selectedSlots.isEmpty())
+        if(event.button() == InputConstants.MOUSE_BUTTON_LEFT && !this.selectedSlots.isEmpty())
         {
             this.selectedSlots.clear();
             this.lastAddedUnlockableSlot = null;

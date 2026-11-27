@@ -4,9 +4,9 @@
         "challenge": {
             "type": "backpacked:feed_animal",
             "animal": {
-                "type": "minecraft:panda",
+                "entity_type": "minecraft:panda",
                 "location": {
-                    "biome": "minecraft:bamboo_jungle"
+                    "biomes": "minecraft:bamboo_jungle"
                 }
             },
             "count": 1

@@ -4,7 +4,7 @@
         "challenge": {
             "type": "backpacked:breed_animal",
             "animal": {
-                "type": "minecraft:turtle"
+                "entity_type": "minecraft:turtle"
             }
         }
     }

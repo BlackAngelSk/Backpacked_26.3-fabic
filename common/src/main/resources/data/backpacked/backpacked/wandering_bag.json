@@ -4,7 +4,7 @@
         "challenge": {
             "type": "backpacked:merchant_trade",
             "merchant": {
-                "type": "minecraft:wandering_trader"
+                "entity_type": "minecraft:wandering_trader"
             }
         }
     }
