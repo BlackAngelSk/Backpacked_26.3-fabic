@@ -1,6 +1,7 @@
 package com.mrcrayfish.backpacked.inventory.container;
 
 import com.mrcrayfish.backpacked.common.backpack.UnlockableSlots;
+import com.mrcrayfish.backpacked.inventory.BackpackStorage;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
@@ -159,6 +160,14 @@ public abstract class UnlockableContainer implements Container
         this.setChanged();
     }
 
+    /**
+     * @return the raw item list backing this container, including items in locked slots
+     */
+    public NonNullList<ItemStack> getItems()
+    {
+        return this.items;
+    }
+
     public void copyFrom(ItemContainerContents contents)
     {
         contents.copyInto(this.items);
@@ -171,12 +180,30 @@ public abstract class UnlockableContainer implements Container
 
     public void load(ValueInput input)
     {
-        ContainerHelper.loadAllItems(input, this.items);
+        for(BackpackStorage.Entry entry : input.listOrEmpty("Items", BackpackStorage.ENTRY_CODEC))
+        {
+            if(entry.slot() >= 0 && entry.slot() < this.items.size())
+            {
+                this.items.set(entry.slot(), entry.stack());
+            }
+        }
     }
 
     public void save(ValueOutput output)
     {
-        ContainerHelper.saveAllItems(output, this.items, false);
+        ValueOutput.TypedOutputList<BackpackStorage.Entry> list = output.list("Items", BackpackStorage.ENTRY_CODEC);
+        for(int i = 0; i < this.items.size(); i++)
+        {
+            ItemStack stack = this.items.get(i);
+            if(!stack.isEmpty())
+            {
+                list.add(new BackpackStorage.Entry(i, stack));
+            }
+        }
+        if(list.isEmpty())
+        {
+            output.discard("Items");
+        }
     }
 
     public ItemStack addItem(ItemStack stack)

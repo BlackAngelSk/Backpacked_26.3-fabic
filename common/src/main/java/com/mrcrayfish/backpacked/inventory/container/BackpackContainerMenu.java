@@ -12,6 +12,7 @@ import com.mrcrayfish.backpacked.common.backpack.UnlockableSlots;
 import com.mrcrayfish.backpacked.core.ModContainers;
 import com.mrcrayfish.backpacked.core.ModDataComponents;
 import com.mrcrayfish.backpacked.inventory.BackpackInventory;
+import com.mrcrayfish.backpacked.inventory.ClientBackpackContainer;
 import com.mrcrayfish.backpacked.inventory.container.data.BackpackContainerData;
 import com.mrcrayfish.backpacked.inventory.container.slot.BackpackSlot;
 import com.mrcrayfish.backpacked.inventory.container.slot.UnlockableSlot;
@@ -52,7 +53,7 @@ public class BackpackContainerMenu extends CustomContainerMenu implements SyncUn
 
     public BackpackContainerMenu(int id, Inventory playerInventory, BackpackContainerData data)
     {
-        this(id, playerInventory, new SimpleContainer(Mth.clamp(data.columns(), 1, MAX_COLUMNS) * Mth.clamp(data.rows(), 1, MAX_ROWS)), -1, data.backpackIndex(), data.columns(), data.rows(), data.owner(), data.slots(), data.pagination(), data.augments(), data.bays());
+        this(id, playerInventory, new ClientBackpackContainer(Mth.clamp(data.columns(), 1, MAX_COLUMNS) * Mth.clamp(data.rows(), 1, MAX_ROWS), data.augments()), -1, data.backpackIndex(), data.columns(), data.rows(), data.owner(), data.slots(), data.pagination(), data.augments(), data.bays());
     }
 
     public BackpackContainerMenu(int id, Inventory playerInventory, Container backpackContainer, int ownerId, int backpackIndex, int cols, int rows, boolean owner, UnlockableSlots slots, Pagination pagination, Augments augments, UnlockableSlots bays)
@@ -138,6 +139,10 @@ public class BackpackContainerMenu extends CustomContainerMenu implements SyncUn
     public void setAugments(Augments augments)
     {
         this.augments = augments;
+        if(this.backpackInventory instanceof ClientBackpackContainer container)
+        {
+            container.setAugments(augments);
+        }
     }
 
     public UnlockableController getAugmentBayController()
@@ -301,6 +306,12 @@ public class BackpackContainerMenu extends CustomContainerMenu implements SyncUn
         public boolean allowsUnlockToken()
         {
             return Config.BACKPACK.inventory.slots.allowUnlockingUsingUnlockToken.get();
+        }
+
+        @Override
+        public int getSlotCapacity(ItemStack stack)
+        {
+            return BackpackHelper.getMaxStackSize(stack, this.menu.getAugments());
         }
     }
 

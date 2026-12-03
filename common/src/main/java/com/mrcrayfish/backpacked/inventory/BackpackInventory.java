@@ -2,6 +2,7 @@ package com.mrcrayfish.backpacked.inventory;
 
 import com.mrcrayfish.backpacked.BackpackHelper;
 import com.mrcrayfish.backpacked.Config;
+import com.mrcrayfish.backpacked.common.augment.Augments;
 import com.mrcrayfish.backpacked.common.augment.impl.HopperBridgeAugment;
 import com.mrcrayfish.backpacked.common.backpack.BackpackState;
 import com.mrcrayfish.backpacked.common.backpack.UnlockableSlots;
@@ -11,14 +12,13 @@ import com.mrcrayfish.backpacked.item.BackpackItem;
 import com.mrcrayfish.backpacked.util.InventoryHelper;
 import com.mrcrayfish.backpacked.util.PickpocketUtil;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.entity.Hopper;
 
 import java.util.List;
@@ -47,12 +47,15 @@ public class BackpackInventory extends UnlockableContainer
 
     private void loadBackpackContents()
     {
-        ItemContainerContents contents = this.stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
-        contents.copyInto(this.items);
-        this.spawnItemsFromLockedSlots();
-
         NonNullList<ItemStack> allItems = NonNullList.withSize(256, ItemStack.EMPTY);
-        contents.copyInto(allItems);
+        BackpackStorage.loadInto(this.stack, allItems);
+
+        for(int i = 0; i < this.items.size(); i++)
+        {
+            this.items.set(i, allItems.get(i));
+        }
+
+        this.spawnItemsFromLockedSlots();
         this.spawnTrailingItems(allItems);
     }
 
@@ -96,6 +99,12 @@ public class BackpackInventory extends UnlockableContainer
     public BackpackState getState()
     {
         return this.state;
+    }
+
+    @Override
+    public int getMaxStackSize(ItemStack stack)
+    {
+        return BackpackHelper.getMaxStackSize(stack, Augments.get(this.stack));
     }
 
     @Override
@@ -163,10 +172,7 @@ public class BackpackInventory extends UnlockableContainer
 
     public void saveItemsToStack()
     {
-        if(!this.stack.isEmpty())
-        {
-            this.stack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.items));
-        }
+        BackpackStorage.storeItems(this.stack, this.items);
     }
 
     public static boolean isAllowedItem(ItemStack stack)
@@ -174,6 +180,10 @@ public class BackpackInventory extends UnlockableContainer
         Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if(Config.getBannedItemsList().contains(id))
             return false;
+
+        // Shulker boxes are explicitly allowed to be stored inside backpacks
+        if(stack.is(ItemTags.SHULKER_BOXES))
+            return true;
 
         if(stack.is(Items.BUNDLE))
             return false;

@@ -6,6 +6,7 @@ import com.mrcrayfish.backpacked.common.backpack.BackpackState;
 import com.mrcrayfish.backpacked.common.backpack.UnlockableSlots;
 import com.mrcrayfish.backpacked.core.ModBlockEntities;
 import com.mrcrayfish.backpacked.inventory.BackpackInventory;
+import com.mrcrayfish.backpacked.inventory.BackpackStorage;
 import com.mrcrayfish.backpacked.inventory.container.UnlockableContainer;
 import com.mrcrayfish.backpacked.item.BackpackItem;
 import com.mrcrayfish.backpacked.platform.Services;
@@ -133,7 +134,7 @@ public class BackpackDockBlockEntity extends BlockEntity implements IOptionalSto
     {
         if(!stack.isEmpty() && this.inventory != null)
         {
-            stack.set(DataComponents.CONTAINER, this.inventory.createContents());
+            BackpackStorage.storeItems(stack, this.inventory);
         }
     }
 
@@ -156,9 +157,8 @@ public class BackpackDockBlockEntity extends BlockEntity implements IOptionalSto
             {
                 if(this.inventory == null || stack != this.inventory.stack)
                 {
-                    ItemContainerContents contents = stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
                     this.inventory = new ItemStackContainer(this, this.getBackpackSize());
-                    this.inventory.copyFrom(contents);
+                    BackpackStorage.loadInto(stack, this.inventory);
                     this.setChanged();
                     return;
                 }

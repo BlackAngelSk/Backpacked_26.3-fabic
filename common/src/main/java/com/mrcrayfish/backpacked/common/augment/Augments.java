@@ -93,6 +93,26 @@ public record Augments(Augment<?> firstAugment, boolean firstState, Augment<?> s
         return this.firstAugment.type() == type || this.secondAugment.type() == type || this.thirdAugment.type() == type;
     }
 
+    /**
+     * Counts how many bays currently contain an augment of the given type. Used by stackable
+     * augments such as capacity.
+     *
+     * @param type the augment type
+     * @return the amount of copies equipped
+     */
+    public int count(AugmentType<?> type)
+    {
+        int count = 0;
+        for(Position position : Position.values())
+        {
+            if(this.getAugment(position).type() == type)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
     public enum Position
     {
         FIRST, SECOND, THIRD, FOURTH;

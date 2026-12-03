@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.2.0 → 3.3.0] Capacity augment, shulker storage
+
+- New **Capacity** augment: doubles the stack size of every backpack slot. It is stackable — each additional copy doubles it again (x2 → x4 → x8).
+- Backpack contents now persist in a custom component with an extended stack count range (vanilla caps a serialized stack at 99 items), keeping the vanilla `minecraft:container` component mirrored whenever possible for tooltips and third party compatibility. Old saves migrate automatically.
+- Shulker boxes can now be stored inside backpacks (still removable via the `bannedItems` config list).
+
 ## [3.1.4 → 3.2.0] Port to Minecraft 26.3
 
 Ported from Minecraft 26.2 to 26.3 (Fabric + NeoForge).

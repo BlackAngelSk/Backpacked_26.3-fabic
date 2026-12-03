@@ -24,6 +24,17 @@ public interface Augment<T extends Augment<T>>
 
     AugmentType<T> type();
 
+    /**
+     * Whether multiple copies of this augment may be equipped in different bays. Stackable
+     * augments bypass the uniqueness check when placed into a bay.
+     *
+     * @return true if this augment can be equipped multiple times
+     */
+    default boolean stackable()
+    {
+        return false;
+    }
+
     default T onUpdate(ServerPlayer player, Augment<?> current)
     {
         return (T) this;

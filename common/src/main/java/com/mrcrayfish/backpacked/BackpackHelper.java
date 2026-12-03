@@ -7,8 +7,10 @@ import com.mrcrayfish.backpacked.common.augment.Augment;
 import com.mrcrayfish.backpacked.common.augment.AugmentType;
 import com.mrcrayfish.backpacked.common.augment.Augments;
 import com.mrcrayfish.backpacked.common.backpack.UnlockableSlots;
+import com.mrcrayfish.backpacked.core.ModAugmentTypes;
 import com.mrcrayfish.backpacked.core.ModItems;
 import com.mrcrayfish.backpacked.core.ModSyncedDataKeys;
+import com.mrcrayfish.backpacked.inventory.BackpackStorage;
 import com.mrcrayfish.backpacked.inventory.BackpackedInventoryAccess;
 import com.mrcrayfish.backpacked.inventory.ManagementInventory;
 import com.mrcrayfish.backpacked.item.BackpackItem;
@@ -339,6 +341,35 @@ public class BackpackHelper
         if(bays.isUnlocked(3) && augments.fourthState() && augments.fourthAugment().type() == type)
             return (T) augments.fourthAugment();
         return null;
+    }
+
+    /**
+     * Counts the equipped capacity augments and returns the stack capacity multiplier. Each copy
+     * doubles the capacity, so the multiplier is always a power of two (x2, x4, x8, ...).
+     *
+     * @param augments the augments of the backpack
+     * @return the capacity multiplier
+     */
+    public static int getCapacityMultiplier(Augments augments)
+    {
+        int copies = augments.count(ModAugmentTypes.CAPACITY.get());
+        return 1 << Math.min(copies, 8);
+    }
+
+    /**
+     * Returns the maximum stack size for the given stack, taking capacity augments into account.
+     *
+     * @param stack    the stack being placed
+     * @param augments the augments of the backpack
+     * @return the maximum stack size
+     */
+    public static int getMaxStackSize(ItemStack stack, Augments augments)
+    {
+        int base = stack.getMaxStackSize();
+        int multiplier = getCapacityMultiplier(augments);
+        if(base <= 1 || multiplier <= 1)
+            return base;
+        return Math.min(base * multiplier, BackpackStorage.MAX_STACK_COUNT);
     }
 
     public static UnlockableSlots getUnlockableAugmentBays(ItemStack stack)

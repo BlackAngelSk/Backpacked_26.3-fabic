@@ -41,6 +41,18 @@ public abstract class UnlockableController
         return this.cachedSlots.getMaxSlots();
     }
 
+    /**
+     * Returns the maximum amount of items a slot may hold, taking stack capacity augments into
+     * account.
+     *
+     * @param stack the stack being checked
+     * @return the maximum allowed count for the stack
+     */
+    public int getSlotCapacity(ItemStack stack)
+    {
+        return stack.getMaxStackSize();
+    }
+
     public final boolean unlockSlot(int slot)
     {
         UnlockableSlots before = this.cachedSlots;

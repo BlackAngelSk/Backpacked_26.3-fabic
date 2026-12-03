@@ -45,6 +45,12 @@ public class UnlockableSlot extends Slot
     }
 
     @Override
+    public int getMaxStackSize(ItemStack stack)
+    {
+        return this.controller.getSlotCapacity(stack);
+    }
+
+    @Override
     public boolean isActive()
     {
         return this.controller.isSlotUnlocked(this.slot);

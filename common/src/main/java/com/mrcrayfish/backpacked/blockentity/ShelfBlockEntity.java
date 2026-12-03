@@ -10,6 +10,7 @@ import com.mrcrayfish.backpacked.common.backpack.UnlockableSlots;
 import com.mrcrayfish.backpacked.core.ModBlockEntities;
 import com.mrcrayfish.backpacked.core.ModSounds;
 import com.mrcrayfish.backpacked.inventory.BackpackInventory;
+import com.mrcrayfish.backpacked.inventory.BackpackStorage;
 import com.mrcrayfish.backpacked.inventory.ManagementInventory;
 import com.mrcrayfish.backpacked.inventory.container.BackpackShelfMenu;
 import com.mrcrayfish.backpacked.inventory.container.UnlockableContainer;
@@ -211,7 +212,7 @@ public class ShelfBlockEntity extends BlockEntity
         {
             BackpackShelfContainer container1 = new BackpackShelfContainer(this, this.getBackpackSize());
             container1.load(input);
-            backpack.set(DataComponents.CONTAINER, container1.createContents());
+            BackpackStorage.storeItems(backpack, container1);
         }
         this.container.setItem(0, backpack);
 

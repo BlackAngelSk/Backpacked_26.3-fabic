@@ -286,8 +286,8 @@ public class ServerPlayHandler
         Augments currentAugments = Augments.get(stack);
         SavedAugments savedAugments = SavedAugments.get(stack);
 
-        // Augments must be unique except for empty type
-        if(!type.isEmpty() && currentAugments.has(type))
+        // Augments must be unique except for empty type and stackable augments
+        if(!type.isEmpty() && currentAugments.has(type) && !type.defaultSupplier().get().stackable())
             return;
 
         // Don't update if the augment is the same
@@ -440,7 +440,7 @@ public class ServerPlayHandler
         for(int i = 0; i < stacks.size(); i++)
         {
             ItemStack stack = stacks.get(i);
-            if(stack.isEmpty() || stack.getCount() >= stack.getMaxStackSize())
+            if(stack.isEmpty() || stack.getCount() >= container.getMaxStackSize(stack))
                 continue;
 
             for(int j = i + 1; j < stacks.size(); j++)
@@ -448,7 +448,7 @@ public class ServerPlayHandler
                 ItemStack other = stacks.get(j);
                 if(ItemStack.isSameItemSameComponents(stack, other))
                 {
-                    int grow = Math.min(stack.getMaxStackSize() - stack.getCount(), other.getCount());
+                    int grow = Math.min(container.getMaxStackSize(stack) - stack.getCount(), other.getCount());
                     stack.grow(grow);
                     other.shrink(grow);
                 }

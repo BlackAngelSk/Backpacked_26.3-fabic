@@ -48,9 +48,9 @@ public class AugmentPopupMenu extends PopupMenu
                 return;
             FrameworkButton augmentBtn = BackpackButtons.builder()
                 .setIcon(type.sprite(), 12, 12)
-                .setDependent(() -> type.isEmpty() || !selectedAugments.get().has(type))
+                .setDependent(() -> type.isEmpty() || !selectedAugments.get().has(type) || type.defaultSupplier().get().stackable())
                 .setAction(btn -> {
-                    if(type.isEmpty() || !selectedAugments.get().has(type)) {
+                    if(type.isEmpty() || !selectedAugments.get().has(type) || type.defaultSupplier().get().stackable()) {
                         updater.accept(type.defaultSupplier().get());
                         this.deepClose();
                     }
