@@ -10,9 +10,9 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 
-public record Augments(Augment<?> firstAugment, boolean firstState, Augment<?> secondAugment, boolean secondState, Augment<?> thirdAugment, boolean thirdState, Augment<?> fourthAugment, boolean fourthState)
+public record Augments(Augment<?> firstAugment, boolean firstState, Augment<?> secondAugment, boolean secondState, Augment<?> thirdAugment, boolean thirdState, Augment<?> fourthAugment, boolean fourthState, Augment<?> fifthAugment, boolean fifthState)
 {
-    public static final Augments EMPTY = new Augments(EmptyAugment.INSTANCE, true, EmptyAugment.INSTANCE, true, EmptyAugment.INSTANCE, true, EmptyAugment.INSTANCE, true);
+    public static final Augments EMPTY = new Augments(EmptyAugment.INSTANCE, true, EmptyAugment.INSTANCE, true, EmptyAugment.INSTANCE, true, EmptyAugment.INSTANCE, true, EmptyAugment.INSTANCE, true);
 
     public static final Codec<Augments> CODEC = RecordCodecBuilder.create(builder -> builder.group(
         Augment.CODEC.optionalFieldOf("first", EmptyAugment.INSTANCE).forGetter(Augments::firstAugment),
@@ -22,7 +22,9 @@ public record Augments(Augment<?> firstAugment, boolean firstState, Augment<?> s
         Augment.CODEC.optionalFieldOf("third", EmptyAugment.INSTANCE).forGetter(Augments::thirdAugment),
         Codec.BOOL.optionalFieldOf("thirdState", true).forGetter(Augments::thirdState),
         Augment.CODEC.optionalFieldOf("fourth", EmptyAugment.INSTANCE).forGetter(Augments::fourthAugment),
-        Codec.BOOL.optionalFieldOf("fourthState", true).forGetter(Augments::fourthState)
+        Codec.BOOL.optionalFieldOf("fourthState", true).forGetter(Augments::fourthState),
+        Augment.CODEC.optionalFieldOf("fifth", EmptyAugment.INSTANCE).forGetter(Augments::fifthAugment),
+        Codec.BOOL.optionalFieldOf("fifthState", true).forGetter(Augments::fifthState)
     ).apply(builder, Augments::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, Augments> STREAM_CODEC = StreamCodec.of((buf, augments) -> {
@@ -34,6 +36,8 @@ public record Augments(Augment<?> firstAugment, boolean firstState, Augment<?> s
         buf.writeBoolean(augments.thirdState);
         Augment.STREAM_CODEC.encode(buf, augments.fourthAugment);
         buf.writeBoolean(augments.fourthState);
+        Augment.STREAM_CODEC.encode(buf, augments.fifthAugment);
+        buf.writeBoolean(augments.fifthState);
     }, buf -> {
         Augment<?> firstAugment = Augment.STREAM_CODEC.decode(buf);
         boolean firstState = buf.readBoolean();
@@ -43,7 +47,9 @@ public record Augments(Augment<?> firstAugment, boolean firstState, Augment<?> s
         boolean thirdState = buf.readBoolean();
         Augment<?> fourthAugment = Augment.STREAM_CODEC.decode(buf);
         boolean fourthState = buf.readBoolean();
-        return new Augments(firstAugment, firstState, secondAugment, secondState, thirdAugment, thirdState, fourthAugment, fourthState);
+        Augment<?> fifthAugment = Augment.STREAM_CODEC.decode(buf);
+        boolean fifthState = buf.readBoolean();
+        return new Augments(firstAugment, firstState, secondAugment, secondState, thirdAugment, thirdState, fourthAugment, fourthState, fifthAugment, fifthState);
     });
 
     public Augment<?> getAugment(Position position)
@@ -53,16 +59,18 @@ public record Augments(Augment<?> firstAugment, boolean firstState, Augment<?> s
             case SECOND -> restrict(this.secondAugment);
             case THIRD -> restrict(this.thirdAugment);
             case FOURTH -> restrict(this.fourthAugment);
+            case FIFTH -> restrict(this.fifthAugment);
         };
     }
 
     public Augments setAugment(Position position, Augment<?> augment)
     {
         return switch(position) {
-            case FIRST -> new Augments(augment, this.firstState, this.secondAugment, this.secondState, this.thirdAugment, this.thirdState, this.fourthAugment, this.fourthState);
-            case SECOND -> new Augments(this.firstAugment, this.firstState, augment, this.secondState, this.thirdAugment, this.thirdState, this.fourthAugment, this.fourthState);
-            case THIRD -> new Augments(this.firstAugment, this.firstState, this.secondAugment, this.secondState, augment, this.thirdState, this.fourthAugment, this.fourthState);
-            case FOURTH -> new Augments(this.firstAugment, this.firstState, this.secondAugment, this.secondState, this.thirdAugment, this.thirdState, augment, this.fourthState);
+            case FIRST -> new Augments(augment, this.firstState, this.secondAugment, this.secondState, this.thirdAugment, this.thirdState, this.fourthAugment, this.fourthState, this.fifthAugment, this.fifthState);
+            case SECOND -> new Augments(this.firstAugment, this.firstState, augment, this.secondState, this.thirdAugment, this.thirdState, this.fourthAugment, this.fourthState, this.fifthAugment, this.fifthState);
+            case THIRD -> new Augments(this.firstAugment, this.firstState, this.secondAugment, this.secondState, augment, this.thirdState, this.fourthAugment, this.fourthState, this.fifthAugment, this.fifthState);
+            case FOURTH -> new Augments(this.firstAugment, this.firstState, this.secondAugment, this.secondState, this.thirdAugment, this.thirdState, augment, this.fourthState, this.fifthAugment, this.fifthState);
+            case FIFTH -> new Augments(this.firstAugment, this.firstState, this.secondAugment, this.secondState, this.thirdAugment, this.thirdState, this.fourthAugment, this.fourthState, augment, this.fifthState);
         };
     }
 
@@ -73,16 +81,18 @@ public record Augments(Augment<?> firstAugment, boolean firstState, Augment<?> s
             case SECOND -> this.secondState;
             case THIRD -> this.thirdState;
             case FOURTH -> this.fourthState;
+            case FIFTH -> this.fifthState;
         };
     }
 
     public Augments setState(Position position, boolean state)
     {
         return switch(position) {
-            case FIRST -> new Augments(this.firstAugment, state, this.secondAugment, this.secondState, this.thirdAugment, this.thirdState, this.fourthAugment, this.fourthState);
-            case SECOND -> new Augments(this.firstAugment, this.firstState, this.secondAugment, state, this.thirdAugment, this.thirdState, this.fourthAugment, this.fourthState);
-            case THIRD -> new Augments(this.firstAugment, this.firstState, this.secondAugment, this.secondState, this.thirdAugment, state, this.fourthAugment, this.fourthState);
-            case FOURTH -> new Augments(this.firstAugment, this.firstState, this.secondAugment, this.secondState, this.thirdAugment, this.thirdState, this.fourthAugment, state);
+            case FIRST -> new Augments(this.firstAugment, state, this.secondAugment, this.secondState, this.thirdAugment, this.thirdState, this.fourthAugment, this.fourthState, this.fifthAugment, this.fifthState);
+            case SECOND -> new Augments(this.firstAugment, this.firstState, this.secondAugment, state, this.thirdAugment, this.thirdState, this.fourthAugment, this.fourthState, this.fifthAugment, this.fifthState);
+            case THIRD -> new Augments(this.firstAugment, this.firstState, this.secondAugment, this.secondState, this.thirdAugment, state, this.fourthAugment, this.fourthState, this.fifthAugment, this.fifthState);
+            case FOURTH -> new Augments(this.firstAugment, this.firstState, this.secondAugment, this.secondState, this.thirdAugment, this.thirdState, this.fourthAugment, state, this.fifthAugment, this.fifthState);
+            case FIFTH -> new Augments(this.firstAugment, this.firstState, this.secondAugment, this.secondState, this.thirdAugment, this.thirdState, this.fourthAugment, this.fourthState, this.fifthAugment, state);
         };
     }
 
@@ -90,7 +100,7 @@ public record Augments(Augment<?> firstAugment, boolean firstState, Augment<?> s
     {
         if(Config.getDisabledAugments().contains(type.id()))
             return false;
-        return this.firstAugment.type() == type || this.secondAugment.type() == type || this.thirdAugment.type() == type;
+        return this.count(type) > 0;
     }
 
     /**
@@ -115,7 +125,7 @@ public record Augments(Augment<?> firstAugment, boolean firstState, Augment<?> s
 
     public enum Position
     {
-        FIRST, SECOND, THIRD, FOURTH;
+        FIRST, SECOND, THIRD, FOURTH, FIFTH;
 
         public static final StreamCodec<FriendlyByteBuf, Position> STREAM_CODEC = StreamCodec.of(FriendlyByteBuf::writeEnum, buf -> buf.readEnum(Position.class));
     }

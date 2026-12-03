@@ -1,6 +1,6 @@
 {
     "augment.backpacked.capacity": "Capacity",
-    "augment.backpacked.capacity.desc": "Doubles the stack size of every backpack slot. Stackable: each extra Capacity augment doubles it again (x2, x4, x8, ...).",
+    "augment.backpacked.capacity.desc": "Doubles the stack size of every backpack slot. Stackable: each extra Capacity augment doubles it again. Only three copies are active, capping the multiplier at x8.",
     "augment.backpacked.empty": "Empty",
     "augment.backpacked.empty.desc": "This augment does nothing!",
     "augment.backpacked.farmhand": "Farmhand",

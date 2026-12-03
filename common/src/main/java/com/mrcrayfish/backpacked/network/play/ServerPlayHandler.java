@@ -286,9 +286,14 @@ public class ServerPlayHandler
         Augments currentAugments = Augments.get(stack);
         SavedAugments savedAugments = SavedAugments.get(stack);
 
-        // Augments must be unique except for empty type and stackable augments
-        if(!type.isEmpty() && currentAugments.has(type) && !type.defaultSupplier().get().stackable())
-            return;
+        // Augments must be unique except for empty type and stackable augments. Stackable augments
+        // additionally have a limit on how many copies may be active at once.
+        if(!type.isEmpty() && currentAugments.has(type))
+        {
+            Augment<?> defaultAugment = type.defaultSupplier().get();
+            if(!defaultAugment.stackable() || currentAugments.count(type) >= defaultAugment.maxStackCount())
+                return;
+        }
 
         // Don't update if the augment is the same
         Augment<?> updatedAugment = savedAugments.getSavedOrCreateDefault(type);

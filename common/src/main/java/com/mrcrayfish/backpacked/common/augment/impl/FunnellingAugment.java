@@ -24,7 +24,7 @@ public record FunnellingAugment(ItemCollection filters, Mode mode) implements Au
         Utils.id("funnelling"),
         RecordCodecBuilder.mapCodec(instance -> instance.group(
             ItemCollection.CODEC.fieldOf("filters").orElse(ItemCollection.EMPTY).forGetter(FunnellingAugment::filters),
-            Mode.CODEC.fieldOf("mode").orElse(Mode.ALLOW).forGetter(FunnellingAugment::mode)
+            Mode.CODEC.fieldOf("mode").orElse(Mode.DISALLOW).forGetter(FunnellingAugment::mode)
         ).apply(instance, FunnellingAugment::new)),
         StreamCodec.composite(
             ItemCollection.STREAM_CODEC,
@@ -33,7 +33,7 @@ public record FunnellingAugment(ItemCollection filters, Mode mode) implements Au
             FunnellingAugment::mode,
             FunnellingAugment::new
         ),
-        () -> new FunnellingAugment(ItemCollection.EMPTY, Mode.ALLOW)
+        () -> new FunnellingAugment(ItemCollection.EMPTY, Mode.DISALLOW)
     );
 
     public FunnellingAugment
@@ -78,6 +78,11 @@ public record FunnellingAugment(ItemCollection filters, Mode mode) implements Au
 
     public boolean test(ItemStack stack)
     {
+        // Without any filters configured, funnel every item. This also covers augments that were
+        // saved before the default mode was changed to disallow.
+        if(this.filters.ids().isEmpty())
+            return true;
+
         boolean matched = this.filters.has(stack.getItem());
         if(matched && this.mode == Mode.ALLOW)
             return true;

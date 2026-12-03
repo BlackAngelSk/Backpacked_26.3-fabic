@@ -86,7 +86,7 @@ public class BackpackItem extends Item
 
     public int getMaxAugmentBays(ItemStack stack)
     {
-        return 3;
+        return 5;
     }
 
     @Override

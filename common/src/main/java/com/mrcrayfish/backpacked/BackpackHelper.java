@@ -340,12 +340,15 @@ public class BackpackHelper
             return (T) augments.thirdAugment();
         if(bays.isUnlocked(3) && augments.fourthState() && augments.fourthAugment().type() == type)
             return (T) augments.fourthAugment();
+        if(bays.isUnlocked(4) && augments.fifthState() && augments.fifthAugment().type() == type)
+            return (T) augments.fifthAugment();
         return null;
     }
 
     /**
      * Counts the equipped capacity augments and returns the stack capacity multiplier. Each copy
-     * doubles the capacity, so the multiplier is always a power of two (x2, x4, x8, ...).
+     * doubles the capacity, so the multiplier is always a power of two (x2, x4, x8). Only the
+     * first three copies are counted; extra copies provide no further increase.
      *
      * @param augments the augments of the backpack
      * @return the capacity multiplier
@@ -353,7 +356,7 @@ public class BackpackHelper
     public static int getCapacityMultiplier(Augments augments)
     {
         int copies = augments.count(ModAugmentTypes.CAPACITY.get());
-        return 1 << Math.min(copies, 8);
+        return 1 << Math.min(copies, 3);
     }
 
     /**

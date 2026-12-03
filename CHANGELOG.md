@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.3.0 → 3.3.1] Five augment bays, funnelling fix
+
+- Backpacks now have **five augment bays** (two more than before), unlocked the same way with experience levels.
+- The **Capacity** augment is now capped: only three copies are active at once (maximum multiplier x8) and equipping a fourth copy is prevented.
+- **Funnelling** now funnels every picked up item by default. Previously a freshly equipped augment funnelled nothing until items were individually activated — augments saved earlier are also affected and now funnel everything again. Populated filters still behave as allow/disallow lists.
+- **Quiverlink**: re-verified end to end (projectile lookup + vanilla ammo consumption both work on Fabric and NeoForge) — no code change needed.
+- `Augments#has` now checks every bay (the fourth bay was previously skipped, and the new fifth bay is covered too).
+
 ## [3.2.0 → 3.3.0] Capacity augment, shulker storage
 
 - New **Capacity** augment: doubles the stack size of every backpack slot. It is stackable — each additional copy doubles it again (x2 → x4 → x8).

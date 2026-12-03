@@ -8,7 +8,8 @@ import net.minecraft.network.codec.StreamCodec;
 
 /**
  * Doubles the stack capacity of every backpack slot. This augment is stackable: each additional
- * copy doubles the capacity again (x2, x4, x8, ...).
+ * copy doubles the capacity again. Only three copies are active, so the maximum multiplier
+ * is x8.
  */
 public class CapacityAugment implements Augment<CapacityAugment>
 {

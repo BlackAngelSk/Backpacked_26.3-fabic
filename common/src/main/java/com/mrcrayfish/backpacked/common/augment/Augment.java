@@ -35,6 +35,17 @@ public interface Augment<T extends Augment<T>>
         return false;
     }
 
+    /**
+     * The maximum amount of copies of this augment that provide an active effect at once. Only
+     * relevant for stackable augments; attempting to equip more copies than this is prevented.
+     *
+     * @return the maximum amount of active copies
+     */
+    default int maxStackCount()
+    {
+        return 3;
+    }
+
     default T onUpdate(ServerPlayer player, Augment<?> current)
     {
         return (T) this;
