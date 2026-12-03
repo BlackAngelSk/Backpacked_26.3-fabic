@@ -32,7 +32,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.ExperienceOrb;
+import com.mrcrayfish.backpacked.common.ItemEntityAccess;
+import com.mrcrayfish.backpacked.common.augment.impl.MagnetAugment;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.*;
@@ -186,6 +190,100 @@ public class AugmentHandler
             }
         }
 
+        return new FunnelResult(!stack.isEmpty(), funnelCount);
+    }
+
+    /**
+     * Ticks the magnet augments of the given player. Items within range which pass the magnet
+     * filter are pulled towards the player and funnelled into the backpack once close enough.
+     *
+     * @param player the player to process
+     */
+    public static void tickMagnet(Player player)
+    {
+        if(player.level().isClientSide())
+            return;
+
+        var snapshots = BackpackHelper.getBackpackInventoriesWithAugment(player, ModAugmentTypes.MAGNET.get());
+        if(snapshots.isEmpty())
+            return;
+
+        Vec3 playerPos = player.position().add(0, 0.5, 0);
+        AABB area = player.getBoundingBox().inflate(MagnetAugment.PICKUP_RADIUS);
+        List<ItemEntity> items = player.level().getEntitiesOfClass(ItemEntity.class, area, entity -> {
+            return !entity.isRemoved() && !entity.hasPickUpDelay();
+        });
+        for(ItemEntity entity : items)
+        {
+            // Don't take items which belong to another player
+            UUID target = ((ItemEntityAccess) entity).backpacked$getTarget();
+            if(target != null && !target.equals(player.getUUID()))
+                continue;
+
+            ItemStack stack = entity.getItem();
+            if(stack.isEmpty())
+                continue;
+
+            Vec3 offset = playerPos.subtract(entity.position());
+            double distance = offset.length();
+            if(distance < 1.15D)
+            {
+                // Close enough to collect, try to funnel the stack into a backpack
+                Item originalItem = stack.getItem();
+                FunnelResult result = funnelMagnetIntoBackpack(player, stack);
+                if(result.funnelCount() > 0)
+                {
+                    player.take(entity, result.funnelCount());
+                    player.awardStat(Stats.ITEM_PICKED_UP.get(originalItem), result.funnelCount());
+                    player.onItemPickup(entity);
+                    if(!result.hasRemaining())
+                    {
+                        entity.discard();
+                    }
+                }
+                continue;
+            }
+
+            // Pull the item towards the player if any equipped backpack magnet wants it
+            for(var snapshot : snapshots)
+            {
+                if(snapshot.augment().test(stack, snapshot.inventory()))
+                {
+                    Vec3 pull = offset.scale(0.28D / Math.max(distance, 0.001D));
+                    entity.setDeltaMovement(entity.getDeltaMovement().scale(0.45D).add(pull));
+                    entity.syncVelocity = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    /**
+     * Attempts to funnel the given stack into any equipped backpack with a magnet augment,
+     * respecting each magnet's collection mode.
+     *
+     * @param player the player holding the backpacks
+     * @param stack  the stack to funnel into the backpacks
+     * @return a result of the funnelling action
+     */
+    private static FunnelResult funnelMagnetIntoBackpack(Player player, ItemStack stack)
+    {
+        var snapshots = BackpackHelper.getBackpackInventoriesWithAugment(player, ModAugmentTypes.MAGNET.get());
+        int funnelCount = 0;
+        for(var snapshot : snapshots)
+        {
+            if(snapshot.augment().test(stack, snapshot.inventory()))
+            {
+                int beforeCount = stack.getCount();
+                ItemStack remaining = snapshot.inventory().addItem(stack);
+                stack.setCount(remaining.getCount());
+                funnelCount += (beforeCount - remaining.getCount());
+                if(stack.isEmpty())
+                {
+                    break;
+                }
+            }
+        }
         return new FunnelResult(!stack.isEmpty(), funnelCount);
     }
 

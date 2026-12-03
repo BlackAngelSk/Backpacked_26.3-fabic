@@ -43,6 +43,7 @@ public class ClientBootstrap
     {
         ClientEvents.init();
         AugmentSettingsFactories.registerFactory(FunnellingAugment.TYPE, FunnellingMenu::new);
+        AugmentSettingsFactories.registerFactory(MagnetAugment.TYPE, MagnetMenu::new);
         AugmentSettingsFactories.registerFactory(QuiverlinkAugment.TYPE, QuiverlinkMenu::new);
         AugmentSettingsFactories.registerFactory(LootboundAugment.TYPE, LootboundMenu::new);
         AugmentSettingsFactories.registerFactory(LightweaverAugment.TYPE, LightweaverMenu::new);

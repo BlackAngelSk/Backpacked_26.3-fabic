@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.3.1 → 3.4.0] Magnet augment
+
+- New **Magnet** augment: pulls items from a 4 block radius towards the player and funnels them straight into the backpack — funnelling with a magnet range.
+- Four collection modes: **All**, **Match Backpack** (only items that already exist in the backpack), **Allow List** and **Deny List**. The filter grid works the same way as funnelling's.
+- Items owned by other players (pickup targets) and items still on pickup delay (freshly thrown) are never pulled in.
+
 ## [3.3.0 → 3.3.1] Five augment bays, funnelling fix
 
 - Backpacks now have **five augment bays** (two more than before), unlocked the same way with experience levels.

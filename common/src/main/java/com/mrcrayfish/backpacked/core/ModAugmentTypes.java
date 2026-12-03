@@ -12,6 +12,7 @@ public class ModAugmentTypes
     public static final RegistryEntry<AugmentType<EmptyAugment>> EMPTY = RegistryEntry.custom(ModRegistries.AUGMENT_TYPES, Utils.id("empty"), () -> EmptyAugment.TYPE);
     public static final RegistryEntry<AugmentType<CapacityAugment>> CAPACITY = RegistryEntry.custom(ModRegistries.AUGMENT_TYPES, Utils.id("capacity"), () -> CapacityAugment.TYPE);
     public static final RegistryEntry<AugmentType<FunnellingAugment>> FUNNELLING = RegistryEntry.custom(ModRegistries.AUGMENT_TYPES, Utils.id("funnelling"), () -> FunnellingAugment.TYPE);
+    public static final RegistryEntry<AugmentType<MagnetAugment>> MAGNET = RegistryEntry.custom(ModRegistries.AUGMENT_TYPES, Utils.id("magnet"), () -> MagnetAugment.TYPE);
     public static final RegistryEntry<AugmentType<QuiverlinkAugment>> QUIVERLINK = RegistryEntry.custom(ModRegistries.AUGMENT_TYPES, Utils.id("quiverlink"), () -> QuiverlinkAugment.TYPE);
     public static final RegistryEntry<AugmentType<ImbuedHideAugment>> IMBUED_HIDE = RegistryEntry.custom(ModRegistries.AUGMENT_TYPES, Utils.id("imbued_hide"), () -> ImbuedHideAugment.TYPE);
     public static final RegistryEntry<AugmentType<LootboundAugment>> LOOTBOUND = RegistryEntry.custom(ModRegistries.AUGMENT_TYPES, Utils.id("lootbound"), () -> LootboundAugment.TYPE);

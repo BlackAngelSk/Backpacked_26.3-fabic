@@ -1,6 +1,7 @@
 package com.mrcrayfish.backpacked.common;
 
 import com.mrcrayfish.backpacked.BackpackHelper;
+import com.mrcrayfish.backpacked.common.augment.AugmentHandler;
 import com.mrcrayfish.backpacked.common.backpack.CosmeticProperties;
 import com.mrcrayfish.backpacked.core.ModAugmentTypes;
 import com.mrcrayfish.backpacked.core.ModDataComponents;
@@ -21,6 +22,7 @@ public class BackpackEvents
             BackpackEvents.updateBackpackProperties(player);
             BackpackEvents.applyImmortalCooldown(player);
             BackpackEvents.updateBackpackScale(player);
+            AugmentHandler.tickMagnet(player);
         });
     }
 
