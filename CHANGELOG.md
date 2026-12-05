@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.5.1 → 3.5.2] Colorized icons, feeding fixes (actually applied)
+
+- The 3.5.1 feeding fixes were missing from the build: the feeding filter grid is now really food-only, and "Feed When Hurt" really is full-width (no more clipped label).
+- Augment icons: the original shapes are back, now colorized — farmhand green, funnelling/lightweaver amber, hopper/reforge steel, hide/quiver/lootbound/capacity brown, immortal gold, recall blue; empty stays neutral, giant keeps its gold ring, magnet stays red, feeding stays brown.
+
 ## [3.5.0 → 3.5.1] Icon refresh and feeding fixes
 
 - All augment icons refreshed: the whole set (including magnet, capacity and feeding) is now redrawn in the mod's four-colour palette so the icons are consistent.

@@ -48,7 +48,7 @@ public class FeedingMenu extends AugmentSettingsMenu
                 .setWidth(divider.getWidth())
                 .setHeight(84)
                 .setInitialQuery(lastQuery)
-                .setPredicate(item -> true)
+                .setPredicate(FeedingAugment.IS_FOOD)
                 .build();
 
             // The waste limit controls how much of a food's value may be wasted when feeding
@@ -56,10 +56,16 @@ public class FeedingMenu extends AugmentSettingsMenu
                 .setSize(divider.getWidth(), 18)
                 .build());
 
-            int feedHurtWidth = 80;
-            LinearLayout header = LinearLayout.horizontal().spacing(3);
+            // Feeding can also trigger immediately when the player is hurt
+            layout.addChild(BackpackButtons.toggle(() -> holder.get().feedWhenHurt(), feedWhenHurt -> holder.update(holder.get().setFeedWhenHurt(feedWhenHurt)), feedWhenHurt -> {})
+                .setSize(divider.getWidth(), 18)
+                .setSpacing(2)
+                .setLabel(FEED_HURT_LABEL)
+                .setTooltip(btn -> Tooltip.create(FEED_HURT_TOOLTIP))
+                .build());
+
             FrameworkEditBox searchField = FrameworkEditBox.builder()
-                .setWidth(divider.getWidth() - 3 - feedHurtWidth)
+                .setWidth(divider.getWidth())
                 .setPadding(2, 0, 2, 0)
                 .setHeight(16)
                 .setIcon(Utils.id("backpack/editbox/search"), 12, 12)
@@ -73,14 +79,7 @@ public class FeedingMenu extends AugmentSettingsMenu
                     Utils.id("backpack/editbox/background"),
                     Utils.id("backpack/editbox/background_focused")
                 )).build();
-            header.addChild(searchField, LayoutSettings::alignVerticallyMiddle);
-            header.addChild(BackpackButtons.toggle(() -> holder.get().feedWhenHurt(), feedWhenHurt -> holder.update(holder.get().setFeedWhenHurt(feedWhenHurt)), feedWhenHurt -> {})
-                .setSize(feedHurtWidth, 18)
-                .setSpacing(2)
-                .setLabel(FEED_HURT_LABEL)
-                .setTooltip(btn -> Tooltip.create(FEED_HURT_TOOLTIP))
-                .build());
-            layout.addChild(header);
+            layout.addChild(searchField, LayoutSettings::alignVerticallyMiddle);
 
             layout.addChild(grid);
             return layout;
