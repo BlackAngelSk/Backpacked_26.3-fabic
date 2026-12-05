@@ -30,10 +30,12 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.ExperienceOrb;
 import com.mrcrayfish.backpacked.common.ItemEntityAccess;
 import com.mrcrayfish.backpacked.common.augment.impl.MagnetAugment;
+import com.mrcrayfish.backpacked.inventory.BackpackInventory;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -285,6 +287,57 @@ public class AugmentHandler
             }
         }
         return new FunnelResult(!stack.isEmpty(), funnelCount);
+    }
+
+    /**
+     * Ticks the feeding augments of the given player. Food is taken from the backpack and fed
+     * to the player when hunger (or health) requires it and the waste limit allows it.
+     *
+     * @param player the player to process
+     */
+    public static void tickFeeding(Player player)
+    {
+        if(player.level().isClientSide() || !player.isAlive())
+            return;
+
+        // Only check twice a second
+        if(player.tickCount % 10 != 0)
+            return;
+
+        // Food is only useful when the player can actually eat
+        if(!player.canEat(false))
+            return;
+
+        var snapshots = BackpackHelper.getBackpackInventoriesWithAugment(player, ModAugmentTypes.FEEDING.get());
+        if(snapshots.isEmpty())
+            return;
+
+        boolean hurt = player.getHealth() < player.getMaxHealth();
+        for(var snapshot : snapshots)
+        {
+            BackpackInventory inventory = snapshot.inventory();
+            for(int i = 0; i < inventory.getContainerSize(); i++)
+            {
+                ItemStack stack = inventory.getItem(i);
+                if(stack.isEmpty() || !snapshot.augment().shouldFeed(player, stack, hurt))
+                    continue;
+
+                // Eat a single item using the vanilla consume path so nutrition, effects,
+                // sounds, stats and container remainders are all applied correctly
+                ItemStack consumed = stack.copyWithCount(1);
+                ItemStack remainder = consumed.finishUsingItem(player.level(), player);
+                stack.shrink(1);
+                if(!remainder.isEmpty())
+                {
+                    if(!player.getInventory().add(remainder))
+                    {
+                        player.drop(remainder, false, Prediction.SERVER_ONLY);
+                    }
+                }
+                inventory.setChanged();
+                return;
+            }
+        }
     }
 
     private record FunnelResult(boolean hasRemaining, int funnelCount)

@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.0 → 3.5.0] Feeding augment
+
+- New **Feeding** augment: feeds the player automatically from food stored in the backpack, with settings similar to Sophisticated Backpacks' feeding upgrade.
+- **Waste limit** setting (0%, 25%, 50%, 75%, 100%): controls how much of a food's hunger value may be wasted. The default of 50% only feeds once at least half of the food's value would be used.
+- **Feed When Hurt**: feeds immediately when health is not full, even if the waste limit isn't reached (on by default).
+- Food filter grid: an allow list of foods to feed; empty means any food. Foods with containers (bowls, bottles) return the container to the player.
+
 ## [3.3.1 → 3.4.0] Magnet augment
 
 - New **Magnet** augment: pulls items from a 4 block radius towards the player and funnels them straight into the backpack — funnelling with a magnet range.

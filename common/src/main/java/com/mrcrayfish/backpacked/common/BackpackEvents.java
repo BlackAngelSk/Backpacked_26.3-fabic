@@ -23,6 +23,7 @@ public class BackpackEvents
             BackpackEvents.applyImmortalCooldown(player);
             BackpackEvents.updateBackpackScale(player);
             AugmentHandler.tickMagnet(player);
+            AugmentHandler.tickFeeding(player);
         });
     }
 
