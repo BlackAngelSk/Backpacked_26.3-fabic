@@ -20,6 +20,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Locale;
+import java.util.function.Predicate;
 
 /**
  * Feeds the player automatically from food stored in the backpack. The waste limit determines
@@ -46,6 +47,15 @@ public record FeedingAugment(Waste waste, boolean feedWhenHurt, ItemCollection f
         ),
         () -> new FeedingAugment(Waste.HALF, true, ItemCollection.EMPTY)
     );
+
+    /**
+     * Tests if the given item is food which can be fed to a player.
+     */
+    public static final Predicate<Item> IS_FOOD = item -> {
+        ItemStack stack = item.getDefaultInstance();
+        FoodProperties food = stack.get(DataComponents.FOOD);
+        return food != null && food.nutrition() > 0 && stack.get(DataComponents.CONSUMABLE) != null;
+    };
 
     public FeedingAugment
     {
@@ -100,10 +110,7 @@ public record FeedingAugment(Waste waste, boolean feedWhenHurt, ItemCollection f
      */
     public boolean test(ItemStack stack)
     {
-        if(stack.isEmpty() || stack.get(DataComponents.CONSUMABLE) == null)
-            return false;
-        FoodProperties food = stack.get(DataComponents.FOOD);
-        if(food == null || food.nutrition() <= 0)
+        if(stack.isEmpty() || !IS_FOOD.test(stack.getItem()))
             return false;
         return this.filters.ids().isEmpty() || this.filters.has(stack.getItem());
     }

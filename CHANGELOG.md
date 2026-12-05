@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.5.0 → 3.5.1] Icon refresh and feeding fixes
+
+- All augment icons refreshed: the whole set (including magnet, capacity and feeding) is now redrawn in the mod's four-colour palette so the icons are consistent.
+- Feeding filter grid now lists food only.
+- Feeding menu: "Feed When Hurt" gets its own full-width row so the label is no longer clipped.
+
 ## [3.4.0 → 3.5.0] Feeding augment
 
 - New **Feeding** augment: feeds the player automatically from food stored in the backpack, with settings similar to Sophisticated Backpacks' feeding upgrade.
